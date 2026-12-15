@@ -1,695 +1,568 @@
 <!DOCTYPE html>
-    <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Junnie Mark Macalalad — Power Platform Developer</title>
+<meta name="description" content="Portfolio of Junnie Mark Q. Macalalad, Power Platform Developer: Power Apps, Power Pages, Power Automate, Power BI and Dataverse.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: calm, confident, senior; clean like a well-made product site, nothing loud.
+IDEA: a transit route map: solutions as stations on one line, years as hanging numerals.
+PICTURE: portrait in a framed card on a dark hero band; the featured portal drawn as a route map.
+COLOUR and TYPE: charcoal base, white, one teal accent, cool greys; Inter 800 display, Inter text.
+LAYOUT: dark hero band, then white sections on a strict left edge with label column and content column.
+*/
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0d0f);--ink:light-dark(#111114,#f1f1f3);--grey:light-dark(#5f6168,#a2a4ab);--line:light-dark(#e7e7ea,#24252a);--panel:light-dark(#f5f5f7,#16171a);--red:#0b7f7b;--teal-hi:#2ec4b6;--hero:#0f141a;--heroink:#f4f4f6;--herogrey:#a7a9b1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Inter",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,5vw,80px) max(5vw,16px)}
+h1,h2,h3{font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,6vw,72px);letter-spacing:-.025em}
+h2{font-size:clamp(30px,3.4vw,42px);letter-spacing:-.015em}
+h3{font-size:19px;line-height:1.25}
+p{margin:0 0 12px}
+.muted{color:var(--grey)}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--hero) 88%,transparent);backdrop-filter:blur(10px);color:var(--heroink);border-bottom:1px solid rgba(255,255,255,.08)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:14px max(5vw,16px);flex-wrap:wrap}
+.mark{font-weight:800;font-stretch:112%;text-decoration:none;display:flex;align-items:center;gap:10px}
+.mark i{width:12px;height:12px;background:var(--teal-hi);border-radius:50%;display:inline-block}
+.links{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;font-size:15px;color:var(--herogrey);padding:6px 0}
+.links a:hover{color:#fff}
+/* hero */
+.heroband{background:var(--hero);color:var(--heroink);background-image:radial-gradient(900px 420px at 85% 10%,rgba(46,196,182,.16),transparent 60%),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:auto,48px 48px,48px 48px}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.9fr);gap:clamp(32px,5vw,80px);align-items:center;padding-top:clamp(8px,2vw,24px)}
+.avail{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--herogrey);border:1px solid rgba(255,255,255,.14);padding:6px 14px;border-radius:99px;margin-bottom:22px}
+.avail i{width:8px;height:8px;border-radius:50%;background:#2fd17a;box-shadow:0 0 0 4px rgba(47,209,122,.18)}
+.role{font-size:clamp(17px,1.8vw,21px);font-weight:600;margin:18px 0 16px;color:var(--herogrey)}
+.role b{color:#fff}
+.lede{font-size:17.5px;max-width:58ch;color:#d6d7dc}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;font-weight:700;text-decoration:none;border:1.5px solid currentColor;border-radius:8px;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+.btn.ghost{color:#fff;border-color:rgba(255,255,255,.35)}
+.btn.ghost:hover{background:rgba(255,255,255,.08)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--teal-hi);outline-offset:3px}
+.where{margin-top:20px;font-size:14.5px;color:var(--herogrey)}
+.portrait{position:relative;max-width:400px;justify-self:end;width:100%}
+.frame{position:relative;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:linear-gradient(160deg,#2a2b31,#141418);box-shadow:0 30px 60px -25px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.1)}
+.frame::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(transparent,rgba(0,0,0,.55));pointer-events:none}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.initials{position:absolute;inset:0;display:grid;place-items:center;font-stretch:125%;font-weight:800;font-size:clamp(72px,9vw,120px);color:rgba(255,255,255,.14);letter-spacing:-.04em}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.1);border-radius:14px;overflow:hidden;margin-top:clamp(44px,5vw,72px)}
+.stat{padding:20px 22px;background:rgba(15,20,26,.92)}
+.stat .n{font-size:clamp(32px,3.6vw,46px);font-weight:800;font-stretch:112%;line-height:1;color:#fff}
+.stat .n em{color:var(--teal-hi);font-style:normal}
+.stat .l{font-size:14px;color:var(--herogrey);margin-top:8px}
+/* route map */
+.map{background:var(--panel);border-radius:14px;padding:24px 24px 0;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line)}
+.map .cap{font-size:13.5px;color:var(--grey);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.map .cap b{color:var(--ink)}
+.route{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;position:relative}
+.route::before{content:"";position:absolute;left:13px;right:13px;top:10px;height:6px;background:var(--red);border-radius:3px}
+.route li{position:relative;padding:40px 0 22px}
+.route li::before{content:"";position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--bg);border:6px solid var(--red);box-sizing:border-box}
+.route li.end::before{background:var(--ink);border-color:var(--ink)}
+.route strong{display:block;font-stretch:112%;font-weight:800;font-size:19px;line-height:1.2;margin-bottom:4px}
+.route span{font-size:14.5px;color:var(--grey);display:block}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{font-size:13px;font-weight:600;padding:4px 10px;border:1px solid var(--line);background:var(--bg);border-radius:99px;white-space:nowrap}
+.base{margin:0 -24px;background:var(--ink);color:var(--bg);padding:14px 24px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
+.base b{font-stretch:112%;font-size:16px}
+/* section frame */
+.sec{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(20px,4vw,56px);border-top:1px solid var(--line);padding-top:28px}
+.sec>header h2::before{content:"";display:block;width:36px;height:5px;background:var(--teal-hi);border-radius:3px;margin-bottom:16px}
+.sec>header p{margin-top:12px;color:var(--grey);font-size:15.5px}
+/* case study */
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.case h3{font-size:24px;margin-bottom:6px}
+.kv{margin:0 0 18px}
+.kv dt{font-weight:700;font-size:14px;color:var(--red);margin-top:16px}
+.kv dd{margin:2px 0 0}
+.built{list-style:none;margin:0;padding:0}
+.built li{padding:13px 0 13px 24px;border-bottom:1px solid var(--line);position:relative}
+.built li:first-child{padding-top:4px}
+.built li::before{content:"";position:absolute;left:0;top:21px;width:9px;height:9px;background:var(--red);border-radius:50%}
+.built li:first-child::before{top:12px}
+/* projects */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.filters button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:0 18px;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:99px;cursor:pointer;transition:border-color .15s}
+.filters button:hover{border-color:var(--grey)}
+.filters button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px;transition:transform .2s,box-shadow .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 16px 30px -18px rgba(0,0,0,.35);border-color:transparent}
+.card .who{font-size:13px;color:var(--grey);font-weight:600}
+.card p{font-size:15px;margin:0;color:var(--grey)}
+.card .chips{margin-top:auto;padding-top:8px}
+.tag{font-size:12.5px;font-weight:700;color:var(--red)}
+/* timeline */
+.tl{list-style:none;margin:0;padding:0}
+.tl>li{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.tl>li:first-child{padding-top:0}
+.yr{font-stretch:112%;font-weight:800;font-size:30px;line-height:1}
+.yr small{display:block;font-size:13.5px;font-weight:500;font-stretch:100%;color:var(--grey);margin-top:8px;white-space:nowrap}
+.tl h3 span{font-weight:500;font-stretch:100%;color:var(--grey);font-size:15.5px;display:block;margin-top:5px}
+.tl ul{margin:10px 0 0;padding-left:18px}
+.tl ul li{padding:2px 0}
+.tl ul li::marker{color:var(--red)}
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.skills>div{background:var(--panel);border-radius:12px;padding:20px}
+.skills h3{font-size:17px;margin-bottom:12px}
+.skills ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.skills li{font-size:14px;font-weight:600;padding:5px 11px;background:var(--bg);border:1px solid var(--line);border-radius:99px}
+/* certs */
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.cert{background:var(--panel);padding:20px;border-radius:12px;border-top:4px solid var(--red)}
+.cert b{display:block;font-stretch:112%;font-size:17px;line-height:1.25;margin-bottom:6px}
+.cert span{font-size:14.5px;color:var(--grey)}
+/* contact */
+.contact{background:var(--hero);color:var(--heroink)}
+.contact .sec{border-top-color:rgba(255,255,255,.1)}
+.contact .sec>header p{color:var(--herogrey)}
+.clist{list-style:none;margin:0;padding:0;font-size:17px}
+.clist li{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1);display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;overflow-wrap:anywhere}
+.clist li b{color:var(--herogrey);font-weight:600}
+footer{font-size:13.5px;color:var(--herogrey);background:var(--hero)}
+footer .wrap{padding:0 max(5vw,16px) 26px}
 
-        <!--==================== UNICONS ====================-->
-        <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
-        
-        <!--==================== CSS ====================-->
-        <link rel="stylesheet" href="assets/css/styles.css">
-        
-        <!--==================== SWIPER CSS ====================-->
-       <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
-        
-        <title>Responsive Portfolio Website</title>
-    </head>
-    <body>
-        <!--==================== HEADER ====================-->
-        <header class="header" id="header">
-            <nav class="nav container">
-            	<a href="#" class="nav__logo">Junnie Mark</a>
-            <div class="nav__menu" id="nav-menu">
-            	<ul class="nav__list grid">
-            	    <li class="nav__item">
-            	        <a href="#home" class="nav__link">
-            	            <i class="uil uil-estate nav__icon"></i> Home
-                        </a>
-                    </li>
-                    <li class="nav__item">
-            	        <a href="#about" class="nav__link">
-            	            <i class="uil uil-user nav__icon"></i> About
-                        </a>
-                    </li>
-                    <li class="nav__item">
-            	        <a href="#skills" class="nav__link">
-            	            <i class="uil uil-file-alt nav__icon"></i> Skills
-                        </a>
-                    </li>
-                    <li class="nav__item">
-            	        <a href="#portfolio" class="nav__link">
-            	            <i class="uil uil-scenery nav__icon"></i> Certifications
-                        </a>
-                    </li>
-                    <li class="nav__item">
-            	        <a href="#contact" class="nav__link">
-            	            <i class="uil uil-message nav__icon"></i> Contact Me
-                        </a>
-                    </li>
-            	</ul>
-                    <i class="uil uil-times nav__close" id="nav-close"></i>
-            </div>
-            <div class="nav__btns">
-            	<!-- Theme change button -->
-            	<i class="uil uil-moon change-theme" id="theme-button"></i>
-            
-            	<div class="nav__toggle" id="nav-toggle">
-            	    <i class="uil uil-apps"></i>
-            </div>
-            </div>
-            </nav>
-        </header>
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px}
+.about p{font-size:17.5px}
+.pillars{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.pillars li{background:var(--panel);border-radius:12px;padding:16px 18px;border-left:4px solid var(--red)}
+.pillars b{display:block;margin-bottom:2px}
+.pillars span{font-size:14.5px;color:var(--grey)}
+.ph{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red);font-weight:700;padding:1px 6px;border-radius:4px;white-space:nowrap}
+/* form */
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+form{display:grid;gap:14px}
+label{font-size:14px;font-weight:600;color:var(--herogrey);display:grid;gap:6px}
+input,textarea{font:inherit;font-size:16px;color:#fff;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);border-radius:8px;padding:12px 14px;min-height:46px}
+textarea{min-height:120px;resize:vertical}
+input:focus-visible,textarea:focus-visible{outline:3px solid var(--teal-hi);outline-offset:1px}
+form .btn{justify-self:start;cursor:pointer;font:inherit;font-weight:700}
+.fnote{font-size:14px;color:var(--herogrey);min-height:1.4em}
+@media(max-width:900px){.about,.cgrid{grid-template-columns:minmax(0,1fr)}}
+.fade{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.fade.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fade{opacity:1;transform:none;transition:none}.card,.card:hover,.btn{transition:none;transform:none}}
+@media(max-width:980px){.route{grid-template-columns:repeat(2,minmax(0,1fr))}.route::before{display:none}}
+@media(max-width:900px){.hero,.case{grid-template-columns:minmax(0,1fr)}.portrait{justify-self:start;max-width:340px}.sec{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.tl>li{grid-template-columns:minmax(0,1fr);gap:8px}.yr{font-size:24px}.route{grid-template-columns:minmax(0,1fr)}.portrait{max-width:none}}
+/* motion */
+@keyframes up{from{opacity:0;transform:translateY(22px)}}
+@keyframes orb1{to{transform:translate(-200px,140px) scale(1.15)}}
+@keyframes orb2{to{transform:translate(240px,-90px) scale(.9)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,209,122,.55)}100%{box-shadow:0 0 0 11px rgba(47,209,122,0)}}
+@keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--teal-hi) 55%,transparent)}70%,100%{box-shadow:0 0 0 12px transparent}}
+@keyframes train{0%{left:13px;opacity:0}8%,92%{opacity:1}100%{left:calc(100% - 25px);opacity:0}}
+.heroband{position:relative;overflow:hidden}
+.heroband::before,.heroband::after{content:"";position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none}
+.heroband::before{width:520px;height:520px;background:rgba(46,196,182,.2);top:-180px;right:-140px;animation:orb1 14s ease-in-out infinite alternate}
+.heroband::after{width:440px;height:440px;background:rgba(11,127,123,.24);bottom:-220px;left:-140px;animation:orb2 18s ease-in-out infinite alternate}
+.heroband>.band{position:relative;z-index:1}
+.rise{animation:up .9s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--d,0)*110ms + 80ms)}
+.avail i{animation:pulse 2s ease-out infinite}
+.portrait{perspective:900px}
+.frame{transition:transform .35s ease-out}
+.btn.primary{position:relative;overflow:hidden}
+nav::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:linear-gradient(90deg,var(--red),var(--teal-hi));transform-origin:left;transform:scaleX(var(--p,0))}
+.fade .sec>header h2::before{width:0;transition:width .8s cubic-bezier(.2,.7,.2,1) .2s}
+.fade.in .sec>header h2::before{width:36px}
+.fade.in .card,.fade.in .tl>li,.fade.in .skills>div,.fade.in .cert,.fade.in .pillars li,.fade.in .built li{animation:up .6s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0)*70ms + 150ms)}
+.card{background:radial-gradient(280px circle at var(--mx,-400px) var(--my,-400px),color-mix(in srgb,var(--teal-hi) 14%,transparent),transparent 70%),var(--bg)}
+.route::before{transform:scaleX(0);transform-origin:left;transition:transform 1.6s cubic-bezier(.6,0,.2,1) .1s}
+.map.in .route::before{transform:scaleX(1)}
+.route li{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.map.in .route li{opacity:1;transform:none}
+.map.in .route li:nth-child(1){transition-delay:.3s}.map.in .route li:nth-child(2){transition-delay:.7s}.map.in .route li:nth-child(3){transition-delay:1.1s}.map.in .route li:nth-child(4){transition-delay:1.5s}
+.map.in .route li::before{animation:ping 2.6s ease-out 2s infinite}
+.route::after{content:"";position:absolute;top:7px;left:13px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--red),0 0 18px var(--teal-hi);opacity:0;z-index:1}
+.map.in .route::after{animation:train 5s ease-in-out 2s infinite}
+@media(max-width:980px){.route::after{display:none}}
+@media(prefers-reduced-motion:reduce){.heroband,.heroband::before,.heroband::after,.rise,.avail i,.fade.in .card,.fade.in .tl>li,.fade.in .skills>div,.fade.in .cert,.fade.in .pillars li,.fade.in .built li,.map.in .route li::before,.map.in .route::after{animation:none!important}.route::before,.route li,.fade .sec>header h2::before{transition:none}.route::before{transform:none}.route li{opacity:1;transform:none}.frame{transition:none}}
 
-        <!--==================== MAIN ====================-->
-        <main class="main">
-            <!--==================== HOME ====================-->
-            <section class="home section" id="home">
-                <div class="home__container container grid">
-                	<div class="home__content grid">
-                	    <div class="home__social">
-                	        <a href="https://www.linkedin.com/mwlite/in/junnie-mark-macalalad-26a327247" target="_blank" class="home__social-icon">
-                	            <i class="uil uil-linkedin-alt"></i>
-                	        </a>
-                
-                            <a href="https://github.com/JuniRed" target="_blank" class="home__social-icon">
-                	            <i class="uil uil-github-alt"></i>
-                	        </a>
-                
-                            <a href="https://www.facebook.com/junnieyaniih" target="_blank" class="home__social-icon">
-                	            <i class="uil uil-facebook"></i>
-                	        </a>
-                
-                	    </div>
-                        <div class="home__img">
-                        	<svg class="home__blob" viewBox="0 0 200 187" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-    <mask id="mask0" mask-type="alpha">
-        <path d="M190.312 36.4879C206.582 62.1187 201.309 102.826 182.328 134.186C163.346 165.547 
-        130.807 187.559 100.226 186.353C69.6454 185.297 41.0228 161.023 21.7403 129.362C2.45775 
-        97.8511 -7.48481 59.1033 6.67581 34.5279C20.9871 10.1032 59.7028 -0.149132 97.9666 
-        0.00163737C136.23 0.303176 174.193 10.857 190.312 36.4879Z"/>
-    </mask>
-    <g mask="url(#mask0)">
-        <path d="M190.312 36.4879C206.582 62.1187 201.309 102.826 182.328 134.186C163.346 
-        165.547 130.807 187.559 100.226 186.353C69.6454 185.297 41.0228 161.023 21.7403 
-        129.362C2.45775 97.8511 -7.48481 59.1033 6.67581 34.5279C20.9871 10.1032 59.7028 
-        -0.149132 97.9666 0.00163737C136.23 0.303176 174.193 10.857 190.312 36.4879Z"/>
-        <image class="home__blob-img" x='9' y='11' xlink:href="assets/img/juni.png"/>
-    </g>
-</svg>
+/* v2 */
+.heroband>canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;-webkit-mask:linear-gradient(90deg,rgba(0,0,0,.3) 45%,#000 68%);mask:linear-gradient(90deg,rgba(0,0,0,.3) 45%,#000 68%)}
+@media(max-width:900px){.heroband>canvas{-webkit-mask:none;mask:none;opacity:.4}}
+.ln{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+.ln>span{display:block;animation:lineup 1s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--d)*130ms)}
+@keyframes lineup{from{transform:translateY(110%)}}
+.frame{animation:reveal 1.2s cubic-bezier(.7,0,.2,1) .25s backwards}
+@keyframes reveal{from{clip-path:inset(100% 0 0 0 round 18px)}to{clip-path:inset(0 0 0 0 round 18px)}}
+.frame img{animation:settle 1.8s cubic-bezier(.2,.7,.2,1) .25s backwards;object-position:50% 20%}
+@keyframes settle{from{transform:scale(1.14)}}
+.nowline{display:flex;gap:12px;align-items:baseline;margin:16px 0 0;font-size:14.5px;line-height:1.45;color:var(--herogrey)}
+.nowline b{color:#fff}.nowline .dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--teal-hi)}
+.burger{display:none;margin-left:auto;width:44px;height:44px;background:none;border:0;color:#fff;cursor:pointer;position:relative}
+.burger i{position:absolute;left:11px;right:11px;height:2px;background:currentColor;top:18px;transition:transform .25s,top .25s}.burger i+i{top:26px}
+.burger[aria-expanded=true] i{top:22px;transform:rotate(45deg)}.burger[aria-expanded=true] i+i{transform:rotate(-45deg)}
+.links a{position:relative}.links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--teal-hi);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.links a:hover::after,.links a[aria-current]::after{transform:scaleX(1)}.links a[aria-current]{color:#fff}
+.marq{overflow:hidden;border-bottom:1px solid var(--line);padding:20px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marq>div{display:flex;width:max-content;animation:marq 42s linear infinite}.marq:hover>div{animation-play-state:paused}
+.marq ul{display:flex;list-style:none;margin:0;padding:0}.marq li{padding:0 26px;font-weight:600;font-size:17px;color:var(--grey);white-space:nowrap}
+@keyframes marq{to{transform:translateX(-50%)}}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:linear-gradient(90deg,var(--red),var(--teal-hi));transform:scaleX(0);transform-origin:left;transition:transform 1.5s cubic-bezier(.6,0,.2,1) .2s}
+.fade.in .steps::before{transform:none}
+.steps li{position:relative;padding-top:32px}.steps li::before{content:"";position:absolute;left:0;top:0;width:14px;height:14px;border-radius:50%;background:var(--red);box-shadow:0 0 0 5px var(--bg)}
+.fade.in .steps li{animation:up .6s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i)*230ms + 250ms)}
+.steps p{font-size:15px;color:var(--grey);margin:8px 0}
+.more{font:inherit;font-weight:700;font-size:15px;min-height:46px;padding:0 22px;margin-top:20px;background:none;color:var(--ink);border:1.5px solid var(--line);border-radius:8px;cursor:pointer}.more:hover{border-color:var(--ink)}
+.more[hidden]{display:none}
+.more:focus-visible,.burger:focus-visible{outline:3px solid var(--teal-hi);outline-offset:3px}
+.tl{position:relative}
+@media(min-width:601px){.tl{padding-left:30px}.tl::before,.tl::after{content:"";position:absolute;left:5px;top:10px;bottom:30px;width:2px;background:var(--line)}.tl::after{background:var(--red);transform:scaleY(var(--tp,0));transform-origin:top}
+.tl>li{position:relative}.tl>li::before{content:"";position:absolute;z-index:1;left:-30px;top:30px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:3px solid var(--line);box-sizing:border-box;transition:border-color .3s,background .3s}.tl>li:first-child::before{top:8px}.tl>li.on::before{border-color:var(--red);background:var(--red)}}
+@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr);gap:0}.steps::before{left:6px;right:auto;top:6px;bottom:40px;width:2px;height:auto;transform:scaleY(0);transform-origin:top}.steps li{padding:0 0 24px 34px}.steps li::before{top:4px}
+.burger{display:block}nav .wrap{padding-top:8px;padding-bottom:8px}.links{display:none;width:100%;margin:0;flex-direction:column;gap:0;padding-bottom:10px}.links.open{display:flex}.links a{padding:12px 0;font-size:17px}.links a::after{display:none}}
+@media(prefers-reduced-motion:reduce){.ln>span,.frame,.frame img,.marq>div,.fade.in .steps li{animation:none}.steps::before,.fade.in .steps::before{transform:none;transition:none}.marq{overflow-x:auto}}
+</style>
+</head>
+<body>
 
-                        </div>
-                            <div class="home__data">
-                            	<h1 class="home__title">Hi, I'm Junnie Mark</h1>
-                                <h3 class="home__subtitle">PowerApps Developer</h3>
-                                <p class="home__description">Experienced Power Apps Developer with a strong background in developing enterprise-grade applications, workflow automation, and integrated business solutions using Microsoft Power Platform. Committed to delivering innovative, scalable, and high-performance solutions that drive operational excellence and business growth.</p>
-                                <a href="#contact" class="button button--flex">
-                                	Contact Me <i class="uil uil-message button__icon"></i>
-                                </a>
-                            </div>
-                	</div>
-                    <div class="home__scroll">
-                    	<a href="#about" class="home__scroll-button button--flex">
-                    	    <i class="uil uil-mouse-alt home__scroll-mouse"></i>
-                            <span class="home__scroll-name">Scroll down</span>
-                            <i class="uil uil-arrow-down home__scroll-arrow"></i>
-                    	</a>
-                    </div>
-                </div>
-            </section>
-
-            <!--==================== ABOUT ====================-->
-            <section class="about section" id="about">
-                <h2 class="section__title">About Me</h2>
-                <span class="section__subtitle">My introduction</span>
-                
-                <div class="about__container container grid">
-                	<img src="assets/img/about.png" alt=" " class="about__img">
-                
-                    <div class="about__data">
-                    	<p class="about__description">Passionate and results-driven Power Apps Developer specializing in business application development and process automation. Skilled in delivering scalable, user-focused solutions with strong problem-solving abilities and attention to details.</p>
- 
-                        <div class="about__info">
-                        	<div>
-                        	    <span class="about__info-title">04</span>
-                                <span class="about__info-name">Years <br> experience</span>
-                        	</div>
-                            <div>
-                        	    <span class="about__info-title">20+</span>
-                                <span class="about__info-name">Completed <br> project</span>
-                        	</div>
-                            <div>
-                        	    <span class="about__info-title">03</span>
-                                <span class="about__info-name">Companies <br> worked</span>
-                        	</div>
-                        </div>
-                        
-                        <div class="about__buttons">
-                        	<a href="assets/docx/ResumeofJunnieMarkMacalalad.pdf" class="button button--flex" download>
-                                Download CV <i class=" uil uil-download-alt button__icon"></i>
-                                
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!--==================== SKILLS ====================-->
-            <section class="skills section" id="skills">
-            	<h2 class="section__title">Technical Skills</h2>
-                <span class="section__subtitle"> </span>
-                
-               <div class="skills__container container grid">
-               	<div>
-               	    <!--==================== SKILLS 1 ====================-->
-               	    <div class="skills__content skills__open">
-               	        <div class="skills__header">
-               	            <i class="uil uil-brackets-curly skills__icon"></i>
-                               
-                               <div>
-                                   <h1 class="skills__titles">PowerApps</h1>
-                                   <span class="skills__subtitle">Work experience</span>	
-                               </div>
-                               
-                               <i class="uil uil-angle-down skills__arrow"></i>
-               	        </div>
-               	
-                           <div class="skills__list grid">	
-                           	<div class="skills__data">
-                           	    <div class"skills__titles">
-                           	        <h3 class="skills__name">Canvas App</h3>
-                                       <span class="skills__number">100%</span>
-                           	    </div>
-                                   <div class="skills__bar">
-                                   	<span class="skills__percentage skills__html"></span>
-                                   </div>
-                           	</div>
-                           
-                               <div class="skills__data">
-                           	    <div class"skills__titles">
-                           	        <h3 class="skills__name">Model Driven App</h3>
-                                       <span class="skills__number">80%</span>
-                           	    </div>
-                                   <div class="skills__bar">
-                                   	<span class="skills__percentage skills__css"></span>
-                                   </div>
-                           	</div>
-                           
-                               <div class="skills__data">
-                           	    <div class"skills__titles">
-                           	        <h3 class="skills__name">Sharepoint</h3>
-                                       <span class="skills__number">90%</span>
-                           	    </div>
-                                   <div class="skills__bar">
-                                   	<span class="skills__percentage skills__js"></span>
-                                   </div>
-                           	</div>
-                           
-                               <div class="skills__data">
-                           	    <div class"skills__titles">
-                           	        <h3 class="skills__name">Integration Solution</h3>
-                                       <span class="skills__number">90%</span>
-                           	    </div>
-                                   <div class="skills__bar">
-                                   	<span class="skills__percentage skills__react"></span>
-                                   </div>
-                           	</div>
-                           </div>
-               	    </div>
-               
-                       <!--==================== SKILLS 2 ====================-->
-               	    <div class="skills__content skills__close">
-               	        <div class="skills__header">
-               	            <i class="uil uil-server-network skills__icon"></i>
-                               
-                               <div>
-                                   <h1 class="skills__titles">Power Automate</h1>
-                                   <span class="skills__subtitle">Work experience</span>	
-                               </div>
-                               
-                               <i class="uil uil-angle-down skills__arrow"></i>
-               	        </div>
-               	
-                           <div class="skills__list grid">	
-                           	<div class="skills__data">
-                           	    <div class"skills__titles">
-                           	        <h3 class="skills__name">Automation</h3>
-                                       <span class="skills__number">100%</span>
-                           	    </div>
-                                   <div class="skills__bar">
-                                   	<span class="skills__percentage skills__php"></span>
-                                   </div>
-                           	</div>
-                           
-                               <div class="skills__data">
-                           	    <div class"skills__titles">
-                           	        <h3 class="skills__name">API Integration Js</h3>
-                                       <span class="skills__number">90%</span>
-                           	    </div>
-                                   <div class="skills__bar">
-                                   	<span class="skills__percentage skills__nodejs"></span>
-                                   </div>
-                           	</div>
-                           
-                               <div class="skills__data">
-                           	    <div class"skills__titles">
-                           	        <h3 class="skills__name">Notification</h3>
-                                       <span class="skills__number">100%</span>
-                           	    </div>
-                                   <div class="skills__bar">
-                                   	<span class="skills__percentage skills__cs"></span>
-                                   </div>
-                           	</div>
-                           
-                               <div class="skills__data">
-                           	    <div class"skills__titles">
-                           	        <h3 class="skills__name">Download Files</h3>
-                                       <span class="skills__number">90%</span>
-                           	    </div>
-                                   <div class="skills__bar">
-                                   	<span class="skills__percentage skills__java"></span>
-                                   </div>
-                           	</div>
-                           </div>
-               	    </div>
-               
-                       <!--==================== SKILLS 3 ====================-->
-               	    <div class="skills__content skills__close">
-               	        <div class="skills__header">
-               	            <i class="uil uil-swatchbook skills__icon"></i>
-                               
-                               <div>
-                                   <h1 class="skills__titles">Front End Development</h1>
-                                   <span class="skills__subtitle">Work experience</span>	
-                               </div>
-                               
-                               <i class="uil uil-angle-down skills__arrow"></i>
-               	        </div>
-               	
-                           <div class="skills__list grid">	
-                           	<div class="skills__data">
-                           	    <div class"skills__titles">
-                           	        <h3 class="skills__name">HTML</h3>
-                                       <span class="skills__number">90%</span>
-                           	    </div>
-                                   <div class="skills__bar">
-                                   	<span class="skills__percentage skills__figma"></span>
-                                   </div>
-                           	</div>
-                           
-                               <div class="skills__data">
-                           	    <div class"skills__titles">
-                           	        <h3 class="skills__name">CSS</h3>
-                                       <span class="skills__number">80%</span>
-                           	    </div>
-                                   <div class="skills__bar">
-                                   	<span class="skills__percentage skills__ps"></span>
-                                   </div>
-                           	</div>
-                           
-                               <div class="skills__data">
-                           	    <div class"skills__titles">
-                           	        <h3 class="skills__name">JavaScript</h3>
-                                       <span class="skills__number">50%</span>
-                           	    </div>
-                                   <div class="skills__bar">
-                                   	<span class="skills__percentage skills__canva"></span>
-                                   </div>
-                           	</div>
-                           
-                       
-                           </div>
-               	    </div>
-                    <!--==================== SKILLS 4 ====================-->
-               	    <div class="skills__content skills__close">
-               	        <div class="skills__header">
-               	            <i class="uil uil-bolt skills__icon"></i>
-                               
-                               <div>
-                                   <h1 class="skills__titles">Back End Development</h1>
-                                   <span class="skills__subtitle">Work experience</span>	
-                               </div>
-                               
-                               <i class="uil uil-angle-down skills__arrow"></i>
-               	        </div>
-               	
-                           <div class="skills__list grid">	
-                           	<div class="skills__data">
-                           	    <div class"skills__titles">
-                           	        <h3 class="skills__name">Python</h3>
-                                       <span class="skills__number">70%</span>
-                           	    </div>
-                                   <div class="skills__bar">
-                                   	<span class="skills__percentage skills__papps"></span>
-                                   </div>
-                           	</div>
-                           
-                               <div class="skills__data">
-                           	    <div class"skills__titles">
-                           	        <h3 class="skills__name">AWS</h3>
-                                       <span class="skills__number">60%</span>
-                           	    </div>
-                                   <div class="skills__bar">
-                                   	<span class="skills__percentage skills__pauto"></span>
-                                   </div>
-                           	</div>
-                           
-                               <div class="skills__data">
-                           	    <div class"skills__titles">
-                           	        <h3 class="skills__name">Sharepoint</h3>
-                                       <span class="skills__number">100%</span>
-                           	    </div>
-                                   <div class="skills__bar">
-                                   	<span class="skills__percentage skills__pbi"></span>
-                                   </div>
-                           	</div>
-                           
-                       
-                           </div>
-               	    </div>
-                       
-                   </div>
-               </div>
-            </section>
-
-            <!--==================== QUALIFICATION ====================-->
-<section class="qualification section">
-    <h2 class="section__title">Qualification</h2>
-    <span class="section__subtitle">My personal journey</span>
-
-    <div class="qualification__container container">
-        <!-- Tabs -->
-        <div class="qualification__tabs">
-            <div class="qualification__button button--flex qualification__active" data-target="#work">
-                <i class="uil uil-briefcase-alt qualification__icon"></i>
-                Work
-            </div>
-
-            <div class="qualification__button button--flex" data-target="#education">
-                <i class="uil uil-graduation-cap qualification__icon"></i>
-                Education
-            </div>
-        </div>
-
-        <div class="qualification__sections">
-
-            <!--==================== WORK CONTENT ====================-->
-            <div class="qualification__content qualification__active" data-content id="work">
-
-                <div class="qualification__data">
-                    <div>
-                        <h3 class="qualification__title">DX Engineer</h3>
-                        <span class="qualification__subtitle">JGC Technical Assistance Services</span>
-                        <div class="qualification__calendar">
-                            <i class="uil uil-calendar-alt"></i>
-                            Jan 2023 - Jan 2025
-                        </div>
-                    </div>
-
-                    <div>
-                        <span class="qualification__rounder"></span>
-                    </div>
-                </div>
-
-                <div class="qualification__data">
-                    <div>
-                        <h3 class="qualification__title">PowerApps Developer</h3>
-                        <span class="qualification__subtitle">ATOM IT</span>
-                        <div class="qualification__calendar">
-                            <i class="uil uil-calendar-alt"></i>
-                            March 2025 - Present
-                        </div>
-                    </div>
-
-                    <div>
-                        <span class="qualification__rounder"></span>
-                    </div>
-                </div>
-
-            </div>
-
-            <!--==================== EDUCATION CONTENT ====================-->
-            <div class="qualification__content" data-content id="education">
-
-                <!-- Qualification 1 -->
-                <div class="qualification__data">
-                    <div>
-                        <h3 class="qualification__title">Computer Programming</h3>
-                        <span class="qualification__subtitle">La Consolacion University Philippines</span>
-                        <div class="qualification__calendar">
-                            <i class="uil uil-calendar-alt"></i>
-                            2016 - 2018
-                        </div>
-                    </div>
-
-                    <div>
-                        <span class="qualification__rounder"></span>
-                        <span class="qualification__line"></span>
-                    </div>
-                </div>
-
-                <!-- Qualification 2 -->
-                <div class="qualification__data">
-                    <div></div>
-
-                    <div>
-                        <span class="qualification__rounder"></span>
-                        <span class="qualification__line"></span>
-                    </div>
-
-                    <div>
-                        <h3 class="qualification__title">Information Technology</h3>
-                        <span class="qualification__subtitle">Bulacan State University</span>
-                        <div class="qualification__calendar">
-                            <i class="uil uil-calendar-alt"></i>
-                            2018 - 2022
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Qualification 3 -->
-                <div class="qualification__data">
-                    <div>
-                        <h3 class="qualification__title">Web Development</h3>
-                        <span class="qualification__subtitle">Self-learning</span>
-                        <div class="qualification__calendar">
-                            <i class="uil uil-calendar-alt"></i>
-                            Continuous learning
-                        </div>
-                    </div>
-
-                    <div>
-                        <span class="qualification__rounder"></span>
-                        <span class="qualification__line"></span>
-                    </div>
-                </div>
-
-                <!-- Qualification 4 -->
-                <div class="qualification__data">
-                    <div></div>
-
-                    <div>
-                        <span class="qualification__rounder"></span>
-                    </div>
-
-                    <div>
-                        <h3 class="qualification__title">Backend Development</h3>
-                        <span class="qualification__subtitle">Self-learning</span>
-                        <div class="qualification__calendar">
-                            <i class="uil uil-calendar-alt"></i>
-                            Continuous learning
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-            <!--==================== END EDUCATION ====================-->
-
-        </div>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="mark" href="#top"><i></i>Junnie Mark Macalalad</a>
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="links"><i></i><i></i></button>
+    <div class="links" id="links">
+      <a href="#about">About</a>
+      <a href="#work">Featured work</a>
+      <a href="#process">Process</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
     </div>
-</section>
+  </div>
+</nav>
 
-            <!--==================== SERVICES ====================-->
-            <section class="services section" id="services">
-                
-            </section>
-
-            <!--==================== Certification ====================-->
-            <section class="portfolio section" id="portfolio">
-            	<h2 class="section__title">Certifications</h2>
-                <span class="section__subtitle">Recent certificate</span>
-                
-                <div class="portfolio__container container swiper-container">
-                	<div class="swiper-wrapper">
-                	    <!--==================== portfolio 1 ====================-->
-                	    <div class="portfolio__content grid swiper-slide">
-                	        <img src="assets/img/portfolio1.jpg" alt="" class="portfolio__img">
-                
-                            <div class="portfolio__data">
-                            	<h3 class="portfolio__title">Advance HTML Certification Course</h3>
-                                <p class="portfolio__description">and has fundamental knowledge of HTML Advanced.</p>
-                                
-                            </div>
-                	    </div>
-                
-                        <!--==================== portfolio 2 ====================-->
-                	    <div class="portfolio__content grid swiper-slide">
-                	        <img src="assets/img/portfolio2.jpg" alt="" class="portfolio__img">
-                
-                            <div class="portfolio__data">
-                            	<h3 class="portfolio__title">CSS Certification Course</h3>
-                                <p class="portfolio__description">and has fundamental knowledge of CSS.</p>
-                                
-                            </div>
-                	    </div>
-                
-                        <!--==================== portfolio 3 ====================-->
-                	    <div class="portfolio__content grid swiper-slide">
-                	        <img src="assets/img/portfolio3.jpg" alt="" class="portfolio__img">
-                
-                            <div class="portfolio__data">
-                            	<h3 class="portfolio__title">Building a Website Certification Course</h3>
-                                <p class="portfolio__description">and has fundamental knowledge of building a website.</p>
-                                
-                            </div>
-                	    </div>
-
-                        <!--==================== portfolio 4 ====================-->
-                	    <div class="portfolio__content grid swiper-slide">
-                	        <img src="assets/img/portfolio4.jpg" alt="" class="portfolio__img">
-                
-                            <div class="portfolio__data">
-                            	<h3 class="portfolio__title">JavaScript Certification Course</h3>
-                                <p class="portfolio__description">and has fundamental knowledge of JavaScript.</p>
-                                
-                            </div>
-                	    </div>        
-                	</div>
-                
-                    <!-- Add Arrows -->
-                    	<div class="swiper-button-next swiper-portfolio-icon">
-                    	    
-                        </div>
-                        <div class="swiper-button-prev swiper-portfolio-icon">
-                        	
-                        </div>
-                        
-                     <!-- Add Pagination -->
-                    	<div class="swiper-pagination"></div>
-
-                </div>
-            </section>
-
-           <!--==================== PROJECT IN MIND ====================-->
-<section class="project section">
-    <div class="project__bg">
-        <div class="project__container container grid">
-            <div class="project__data">
-                <h2 class="project__title">Let's Build Smarter Business Solutions</h2>
-                <p class="project__description">
-                    Power Platform Developer with experience in Power Apps, Power Automate,
-                    SharePoint, and process automation. Passionate about creating scalable,
-                    user-friendly solutions that improve efficiency and drive business value.
-                </p>
-                <a href="#contact" class="button button--flex button--white">
-                    Let's Connect
-                    <i class="uil uil-message project__icon button__icon"></i>
-                </a>
-            </div>
-
-            <img src="assets/img/project.png" alt="background photo" class="project__img">
+<main id="top">
+  <section class="heroband">
+   <canvas id="flow" aria-hidden="true"></canvas>
+   <div class="band wrap">
+    <div class="hero">
+      <div>
+        <p class="avail rise" style="--d:0"><i></i>Available for remote roles and contracts</p>
+        <h1 aria-label="Junnie Mark Q. Macalalad"><span class="ln" aria-hidden="true"><span style="--d:1">Junnie Mark</span></span><span class="ln" aria-hidden="true"><span style="--d:2">Q. Macalalad</span></span></h1>
+        <p class="role rise" style="--d:2"><b>Power Platform Developer</b> · Power Apps · Power Pages · Power Automate · Power BI</p>
+        <p class="lede rise" style="--d:3">I build enterprise Microsoft Power Platform solutions, from internal business apps and approval workflows to secure, public-facing portals on Power Pages and Dataverse. Over 4+ years I have delivered for finance, engineering, HR and public-sector clients, turning business requirements into reliable apps that people actually use.</p>
+        <div class="btns rise" style="--d:4">
+          <a class="btn primary" href="#projects">View projects</a>
+          <a class="btn ghost" href="Junnie_Mark_Macalalad_Resume.pdf" target="_blank" rel="noopener">View resume</a>
         </div>
+        <p class="where rise" style="--d:5">Malolos, Bulacan, Philippines · GMT+8 · Works US hours</p>
+      </div>
+
+      <div class="portrait rise" style="--d:3">
+        <div class="frame">
+          <img src="photo.jpg" alt="Portrait of Junnie Mark Q. Macalalad" onerror="this.remove()">
+          <span class="initials" aria-hidden="true">JM</span>
+        </div>
+        <p class="nowline"><span class="dot"></span><span><b>Now:</b> lead developer on a US public-sector compliance portal</span></p>
+      </div>
     </div>
-</section>
 
-            <!--==================== TESTIMONIAL ====================-->
-            <section class="testimonial section">
-                
-            </section>
+    <div class="stats rise" style="--d:6" aria-label="At a glance">
+      <div class="stat"><div class="n">4<em>+</em></div><div class="l">Years building on Power Platform</div></div>
+      <div class="stat"><div class="n">17</div><div class="l">Apps and portals delivered or enhanced</div></div>
+      <div class="stat"><div class="n">4</div><div class="l">Industries: finance, engineering, HR, public sector</div></div>
+      <div class="stat"><div class="n">3</div><div class="l">Countries served: Philippines, Japan, USA</div></div>
+    </div>
+   </div>
+  </section>
 
-            <!--==================== CONTACT ME ====================-->
-            <section class="contact section" id="contact">
-            	<h2 class="section__title">Contact Me</h2>
-                <span class="section__subtitle">Get in touch</span>
-                
-                <div class="contact__container container grid">
-                	<div>
-                	
-                	    <div class="contact__information">
-                	        <i class="uil uil-phone contact__icon"></i>
-                
-                            <div>
-                            	<h3 class="contact__title">Call Me</h3>
-                                <span class="contact__subtitle">09549735730</span>
-                            </div>
-                	    </div>
-                
-                        <div class="contact__information">
-                	        <i class="uil uil-envelope contact__icon"></i>
-                
-                            <div>
-                            	<h3 class="contact__title">Email Me</h3>
-                                <span class="contact__subtitle">mjunniemark@gmail.com</span>
-                            </div>
-                	    </div>
-                
-                        <div class="contact__information">
-                	        <i class="uil uil-map-marker contact__icon"></i>
-                
-                            <div>
-                            	<h3 class="contact__title">Location</h3>
-                                <span class="contact__subtitle">Malolos, Bulacan, Philippines</span>
-                            </div>
-                	    </div>
-                
-                	</div>  	
-                </div>
-            </section>
-        </main>
+  <div class="marq" aria-label="Technologies I work with"><div><ul><li>Power Apps</li><li>Power Pages</li><li>Power Automate</li><li>Power BI</li><li>Dataverse</li><li>SharePoint</li><li>Entra External ID</li><li>Azure DevOps</li><li>SQL Server</li><li>JavaScript</li><li>Liquid</li><li>REST APIs</li></ul><ul aria-hidden="true"><li>Power Apps</li><li>Power Pages</li><li>Power Automate</li><li>Power BI</li><li>Dataverse</li><li>SharePoint</li><li>Entra External ID</li><li>Azure DevOps</li><li>SQL Server</li><li>JavaScript</li><li>Liquid</li><li>REST APIs</li></ul></div></div>
 
-        <!--==================== FOOTER ====================-->
-        <footer class="footer">
-        	<div class="footer__bg">
-         	   <div class="footer__container container grid">
-        	        <div>
-        	            <h1 class="footer__title">Junnie</h1>
-                        <span class="footer__subtitle">PowerApps Developer<span>
-        	        </div>
-        
-                    <ul class="footer__links">
-                    	<li>
-                    	    <a href="#portfolio" class="footer__link">Certifications</a>
-                    	</li>
-                        <li>
-                    	    <a href="#skills" class="footer__link">Skills</a>
-                    	</li>
-                        <li>
-                    	    <a href="#contact" class="footer__link">Contact Me</a>
-                    	</li>
-                    </ul>
-                    
-                    <div class="footer__socials">
-                    	<a href="https://www.facebook.com/junnieyaniih" target="_blank" class="footer__social">
-                    	    <i class="uil uil-facebook-f"></i>
-                    	</a>
-                        <a href="https://www.instagram.com/junnieyaaaa" target="_blank" class="footer__social">
-                    	    <i class="uil uil-instagram"></i>
-                    	</a>
-                        <a href="https://www.twitter.com/juniredd" target="_blank" class="footer__social">
-                    	    <i class="uil uil-twitter-alt"></i>
-                    	</a>
-                    </div>
-        	    </div>
-        	</div>
-        </footer>
-        
-        <!--==================== SCROLL TOP ====================-->
-         
-        <!--==================== SWIPER JS ====================-->
-        <script src="assets/js/swiper-bundle.min.js"></script>
-        
-        <!--==================== MAIN JS ====================-->
-        <script src="assets/js/main.js"></script>
-       
-    </body>
+  <section class="band wrap fade" id="about">
+    <div class="sec">
+      <header><h2>About</h2><p>What I do and where I have done it.</p></header>
+      <div class="about">
+        <div>
+          <p>I'm a Power Platform developer who turns manual, paper-heavy processes into apps, automated workflows and dashboards that teams rely on every day. I started in IT support, moved into freelance Power Apps work, and have since delivered solutions for a finance company, an engineering firm with offices in the Philippines and Japan, and a US public-sector program.</p>
+          <p>Today I lead the customer-facing build of a secure Power Pages portal. I own the work from wireframe to UAT: identity, data-layer security, custom JavaScript and integrations. I care about building exactly what the business asked for, and about security that holds up under audit.</p>
+        </div>
+        <ul class="pillars">
+          <li><b>Business apps</b><span>Canvas and model-driven Power Apps for finance, HR and operations.</span></li>
+          <li><b>Automation</b><span>Approval and document workflows with Power Automate and SharePoint.</span></li>
+          <li><b>Secure portals</b><span>Power Pages with Entra External ID, table permissions and audit trails.</span></li>
+          <li><b>Reporting</b><span>Power BI dashboards on Dataverse and SQL data.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band wrap fade" id="work">
+    <div class="sec">
+      <header>
+        <h2>Featured work</h2>
+        <p>Innovative Business Concepts (IBC) · Contract · 2026 – Present</p>
+      </header>
+      <div>
+      <figure class="map" aria-label="Route map of the featured government compliance portal" style="margin:0 0 28px">
+        <div class="cap"><span><b>Featured build</b> · Government compliance portal</span><span>US public sector</span></div>
+        <ol class="route">
+          <li><strong>Sign in</strong><span>Secure external identity with branded sign-up and email verification</span>
+            <div class="chips"><span class="chip">Entra External ID</span></div></li>
+          <li><strong>Register</strong><span>Multi-step wizard: profile, contact details, organization, review</span>
+            <div class="chips"><span class="chip">Power Pages</span><span class="chip">JavaScript</span><span class="chip">Web API</span></div></li>
+          <li><strong>Apply</strong><span>Property lookup, compliance questions, document upload</span>
+            <div class="chips"><span class="chip">Power Automate</span><span class="chip">SharePoint</span></div></li>
+          <li class="end"><strong>Report</strong><span>Program data surfaced for reporting</span>
+            <div class="chips"><span class="chip">Power BI</span></div></li>
+        </ol>
+        <div class="base"><b>Dataverse</b><span>Table permissions · role-based access · audit trail</span></div>
+      </figure>
+        <div class="case">
+          <div>
+            <h3>Lead-Safety Rental Registration Portal</h3>
+            <p class="muted">Regulatory compliance portal for a US public-sector client</p>
+            <dl class="kv">
+              <dt>The problem</dt>
+              <dd>Landlords needed a secure, self-service way to register rental properties for lead-safety compliance, and the program needed a verifiable record of every legal acknowledgement they made.</dd>
+              <dt>My role</dt>
+              <dd>Lead developer for the customer-facing portal, covering both the registration phase and the application intake phase. I owned the Power Pages build, external identity setup, portal security and Power BI integration, working in a two-developer team with QA and business analysts.</dd>
+              <dt>How it was delivered</dt>
+              <dd>Built screen-for-screen to business-analyst wireframes, with weekly deployments to QA and a managed-solution release to UAT through the team's Azure DevOps pipeline.</dd>
+            </dl>
+            <div class="chips">
+              <span class="chip">Power Pages</span><span class="chip">Dataverse</span><span class="chip">Entra External ID</span><span class="chip">JavaScript</span><span class="chip">Liquid</span><span class="chip">Web API</span><span class="chip">Power Automate</span><span class="chip">SharePoint</span><span class="chip">Power BI</span>
+            </div>
+          </div>
+          <ul class="built" aria-label="What I built">
+            <li><b>Multi-step registration wizard</b>: profile, contact details, organization affiliation, review and confirmation, with save-and-resume.</li>
+            <li><b>Secure external sign-in</b> with Microsoft Entra External ID and branded sign-up and verification pages.</li>
+            <li><b>Data-layer security</b> through Dataverse table permissions and role-based views for organization administrators, preparers and pending members.</li>
+            <li><b>Append-only consent records</b> that keep a tamper-resistant audit trail of every acknowledgement.</li>
+            <li><b>Custom JavaScript features</b>: an organization typeahead search with create-and-select, field validation, and a 30-minute inactivity timeout.</li>
+            <li><b>Application intake</b> with address lookup through an external API, duplicate-property checks, a compliance questionnaire, and document uploads routed to SharePoint by Power Automate.</li>
+            <li><b>Organization administration</b>: member approval and invitation codes.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band wrap fade" id="process">
+    <div class="sec">
+      <header><h2>Process</h2><p>How a project runs, from first call to go-live.</p></header>
+      <ol class="steps"><li style="--i:0"><h3>Understand</h3><p>Walk through the current process with the people who do it, and agree on what the solution must do.</p><span class="tag">Requirements, wireframes</span></li><li style="--i:1"><h3>Design</h3><p>Plan the data model, security roles and screens before building, so access rules are part of the design.</p><span class="tag">Dataverse, roles, table permissions</span></li><li style="--i:2"><h3>Build</h3><p>Develop in small pieces and show working screens often, so feedback arrives early.</p><span class="tag">Power Apps, Power Pages, Power Automate</span></li><li style="--i:3"><h3>Test</h3><p>Run test cases, fix what QA finds and support business users through UAT.</p><span class="tag">Test cases, QA, UAT</span></li><li style="--i:4"><h3>Release</h3><p>Move managed solutions through the pipeline, then train users and support the app after go-live.</p><span class="tag">Azure DevOps, training, support</span></li></ol>
+    </div>
+  </section>
+
+  <section class="band wrap fade" id="projects">
+    <div class="sec">
+      <header>
+        <h2>Projects</h2>
+        <p>Business apps and portals delivered for clients and employers, plus personal builds.</p>
+      </header>
+      <div>
+        <div class="filters" role="group" aria-label="Filter projects" id="filters"></div>
+        <div class="grid" id="grid"></div>
+        <button class="more" id="more" type="button"></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="band wrap fade" id="experience">
+    <div class="sec">
+      <header>
+        <h2>Experience</h2>
+        <p>Four years on the Power Platform, plus the IT support role that came first.</p>
+      </header>
+      <ol class="tl">
+        <li><div class="yr">2026<small>Aug 2026 – Present</small></div>
+          <div><h3>Power Platform Developer (Contract)<span>Innovative Business Concepts (IBC) · Somerset, NJ, USA · Remote</span></h3>
+            <ul><li>Lead developer for the customer-facing side of a government regulatory compliance portal on Power Pages and Dataverse.</li>
+              <li>Own the portal build, Entra External ID sign-in, portal table permissions and Power BI integration.</li>
+              <li>Deliver to business-analyst wireframes through weekly QA deployments and UAT.</li></ul></div></li>
+        <li><div class="yr">2025<small>Mar 2025 – Oct 2026</small></div>
+          <div><h3>PowerApps Developer<span>ATOMIT Business Solution Corp. · Alabang, Muntinlupa City</span></h3>
+            <ul><li>Designed, developed and supported enterprise apps, workflows and dashboards with Power Apps, Power Automate and Power BI.</li>
+              <li>Integrated solutions with SharePoint, SQL Server, Dataverse and external systems.</li>
+              <li>Optimized app and database performance, and mentored end-users and junior developers.</li>
+              <li>Kept every solution in line with security, governance and data-protection standards.</li></ul></div></li>
+        <li><div class="yr">2023<small>Jan 2023 – Feb 2025</small></div>
+          <div><h3>DX Engineer / Power Platform Developer<span>JGC Technical Assistance Services Philippines, Inc. · Alabang, Muntinlupa City</span></h3>
+            <ul><li>Built apps, workflows and dashboards for internal teams and JGC's Yokohama office.</li>
+              <li>Kept client Power Platform applications performant and reliable.</li>
+              <li>Trained end-users and onboarded newly hired junior developers.</li></ul></div></li>
+        <li><div class="yr">2022<small>Jul 2022 – Dec 2022</small></div>
+          <div><h3>Freelance Power Platform Developer<span>Las Piñas City</span></h3>
+            <ul><li>Built custom Power Platform apps to client requirements and enhanced existing ones.</li></ul></div></li>
+        <li><div class="yr">2022<small>Mar 2022 – Jun 2022</small></div>
+          <div><h3>MIS Tech Support Intern<span>VFidelity · Malolos, Bulacan</span></h3>
+            <ul><li>Supported hardware, software (including SAP), networks and security.</li></ul></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band wrap fade" id="skills">
+    <div class="sec">
+      <header>
+        <h2>Skills</h2>
+        <p>The tools I use day to day.</p>
+      </header>
+      <div class="skills" id="skillgrid"></div>
+    </div>
+  </section>
+
+  <section class="band wrap fade" id="certs">
+    <div class="sec">
+      <header><h2>Certifications &amp; education</h2></header>
+      <div class="certs">
+        <div class="cert"><b>Microsoft PL-7001 Power Apps Training</b><span>Learn365 Pilipinas · March 2024</span></div>
+        <div class="cert"><b>Microsoft Power Apps Essential Training</b><span>LinkedIn Learning · August 2024</span></div>
+        <div class="cert"><b>BS Information Technology</b><span>Bulacan State University · 2018 – 2022</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+   <div class="band wrap">
+    <div class="sec">
+      <header>
+        <h2>Let's build something</h2>
+        <p>Open to Power Platform roles and contract projects, remote or hybrid.</p>
+      </header>
+      <div class="cgrid">
+        <ul class="clist">
+          <li><b>Email</b><a href="mailto:mjunniemark@gmail.com">mjunniemark@gmail.com</a></li>
+          <li><b>LinkedIn</b><a href="https://www.linkedin.com/in/junnie-mark-macalalad-26a327247">junnie-mark-macalalad</a></li>
+          <li><b>GitHub</b><a href="https://github.com/junired">github.com/junired</a></li>
+          <li><b>Location</b><span>Malolos, Bulacan, Philippines (GMT+8)</span></li>
+          <li><b>Availability</b><span>Remote · comfortable working US hours</span></li>
+        </ul>
+        <form id="cform" novalidate>
+          <label>Your name<input id="fname" name="name" autocomplete="name" required></label>
+          <label>Your email<input id="femail" name="email" type="email" autocomplete="email" required></label>
+          <label>Message<textarea id="fmsg" name="message" required></textarea></label>
+          <button class="btn primary" type="submit">Send message</button>
+          <p class="fnote" id="fnote" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+   </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© 2026 Junnie Mark Q. Macalalad · Power Platform Developer</div></footer>
+
+<script>
+{
+  const projects=[
+    {n:"Collection Portal",c:"Unistar Credit Finance",g:"Finance",d:"Tools for collection teams to log and follow up on accounts.",t:["Power Apps","Power Automate"]},
+    {n:"MH Billing Application",c:"JGC Philippines",g:"JGC",d:"Records man-hours and prepares them for billing.",t:["Power Apps","Power Automate","Power BI"]},
+    {n:"Dealers Portal",c:"Unistar Credit Finance",g:"Finance",d:"A single place for dealer partners to submit and track transactions.",t:["Power Apps","Power Automate"]},
+    {n:"Revision Control Sheet (RCS) System",c:"JGC Yokohama Office",g:"JGC",x:"Enhancement support",d:"Tracks document revisions for engineering teams.",t:["Power Apps","Power Automate","Power BI"]},
+    {n:"HR Recruitment Application",c:"JGC Philippines",g:"JGC",x:"Enhancement support",d:"Supports HR through the recruitment pipeline, from applicants to hiring.",t:["Power Apps","Power Automate","Power BI"]},
+    {n:"Logistics Portal",c:"Unistar Credit Finance",g:"Finance",d:"A portal for tracking and managing logistics requests across teams.",t:["Power Apps","Power Automate"]},
+    {n:"Marketing Budget Request",c:"Unistar Credit Finance",g:"Finance",d:"Marketing budget requests submitted and routed for approval.",t:["Power Apps","Power Automate"]},
+    {n:"Leads Deal",c:"Unistar Credit Finance",g:"Finance",d:"Captures sales leads and tracks them through to closed deals.",t:["Power Apps","Power Automate"]},
+    {n:"REPO Price Inquiry",c:"Unistar Credit Finance",g:"Finance",d:"Price lookup and inquiry handling for repossessed units.",t:["Power Apps","Power Automate"]},
+    {n:"Internet Allowance Admin Portal",c:"JGC Philippines",g:"JGC",x:"Enhancement support",d:"Admin portal for managing employee internet allowances.",t:["Power Apps","Power Automate","Power BI"]},
+    {n:"Request for Payment Application",c:"JGC Philippines",g:"JGC",d:"Payment requests submitted, approved and tracked in one flow.",t:["Power Apps","Power Automate","Power BI"]},
+    {n:"IT HelpDesk App",c:"Personal build",g:"Personal",d:"Ticket logging and tracking for IT support requests.",t:["Power Apps","Power Automate"]},
+    {n:"Inventory Management System",c:"Personal build",g:"Personal",d:"Stock tracking with reporting dashboards.",t:["Power Apps","Power Automate","Power BI"]},
+    {n:"Leave Request System",c:"Personal build",g:"Personal",d:"Leave filing with approval workflow and reporting.",t:["Power Apps","Power Automate","Power BI"]},
+    {n:"Customer Feedback Form",c:"Personal build",g:"Personal",d:"Collects customer feedback and analyzes it in a dashboard.",t:["Power Apps","Power Automate","Power BI"]},
+    {n:"Event Registration",c:"Personal build",g:"Personal",d:"Event sign-ups with confirmations and attendance reporting.",t:["Power Apps","Power Automate","Power BI"]}
+  ];
+  const groups=[["All","All"],["Finance","Unistar Credit Finance"],["JGC","JGC"],["Personal","Personal builds"]];
+  const skills=[
+    ["Power Platform",["Power Apps (canvas and model-driven)","Power Pages","Power Automate","Power BI","Dataverse","SharePoint"]],
+    ["Identity & security",["Microsoft Entra External ID","Role-based access control (RBAC)","Dataverse table permissions","Auditing and compliance"]],
+    ["Development",["JavaScript","HTML, CSS, Bootstrap","Liquid templates","REST and API integration","Power Pages Web API"]],
+    ["Data",["SQL Server","MySQL","Relational database design"]],
+    ["ALM & delivery",["Solutions (managed and unmanaged)","Git and GitHub","Azure DevOps pipelines","Agile and Waterfall","QA testing and test cases"]]
+  ];
+  const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+  const grid=document.getElementById('grid'),fl=document.getElementById('filters');
+  let current="All",open=false;const more=document.getElementById("more"),LIM=6;
+  const render=()=>{
+    const list=projects.filter(p=>current==="All"||p.g===current),cut=current==="All"&&!open;
+    more.hidden=current!=="All";more.textContent=open?"Show fewer projects":`Show all ${projects.length} projects`;more.setAttribute("aria-expanded",open);
+    grid.innerHTML=(cut?list.slice(0,LIM):list).map((p,i)=>`<article class="card" style="--i:${i}"><div class="who">${esc(p.c)}</div><h3>${esc(p.n)}</h3>${p.x?`<div class="tag">${esc(p.x)}</div>`:""}<p>${esc(p.d)}</p><div class="chips">${p.t.map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div></article>`).join('');
+    fl.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===current));
+  };
+  fl.innerHTML=groups.map(([g,l])=>{const n=g==="All"?projects.length:projects.filter(p=>p.g===g).length;return `<button type="button" data-g="${g}" aria-pressed="false">${esc(l)} (${n})</button>`}).join('');
+  fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;current=b.dataset.g;render()});
+  more.addEventListener('click',()=>{open=!open;render();if(!open)document.getElementById('projects').scrollIntoView()});
+  render();
+  document.getElementById('skillgrid').innerHTML=skills.map(([h,items])=>`<div><h3>${esc(h)}</h3><ul>${items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`).join('');
+  const TO='mjunniemark@gmail.com';
+  document.getElementById('cform').addEventListener('submit',e=>{
+    e.preventDefault();
+    const n=document.getElementById('fname').value.trim(),m=document.getElementById('femail').value.trim(),t=document.getElementById('fmsg').value.trim(),note=document.getElementById('fnote');
+    if(!n||!/^\S+@\S+\.\S+$/.test(m)||!t){note.textContent='Please fill in your name, a valid email and a message.';return}
+    if(!TO){note.textContent='Contact email not set yet.';return}
+    location.href='mailto:'+TO+'?subject='+encodeURIComponent('Portfolio enquiry from '+n)+'&body='+encodeURIComponent(t+'\n\n'+n+' · '+m);
+    note.textContent='Opening your email app…';
+  });
+  const fades=document.querySelectorAll('.fade');
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{rootMargin:'0px 0px -8% 0px'});
+    fades.forEach(f=>io.observe(f));
+  }else fades.forEach(f=>f.classList.add('in'));
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.tl>li,.skills>div,.cert,.pillars li,.built li').forEach(el=>el.style.setProperty('--i',[...el.parentElement.children].indexOf(el)));
+  document.querySelectorAll('.stat .n').forEach((n,i)=>{const t=n.firstChild,end=parseInt(t&&t.nodeValue,10);if(reduce||isNaN(end))return;t.nodeValue='0';setTimeout(()=>{const s=performance.now(),D=1400;const step=now=>{const k=Math.min(1,(now-s)/D);t.nodeValue=String(Math.round(end*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)},900+i*130)});
+  const map=document.querySelector('.map');
+  if(map){if('IntersectionObserver' in window&&!reduce){const mo=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){map.classList.add('in');mo.disconnect()}}),{threshold:.3});mo.observe(map)}else map.classList.add('in')}
+  document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')});
+  const fr=document.querySelector('.frame');
+  if(fr&&!reduce&&matchMedia('(pointer:fine)').matches){const pt=fr.parentElement;pt.addEventListener('pointermove',e=>{const r=pt.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;fr.style.transform='rotateY('+(x*12)+'deg) rotateX('+(-y*12)+'deg)'});pt.addEventListener('pointerleave',()=>{fr.style.transform=''})}
+  const nav=document.querySelector('nav');
+  const prog=()=>{const h=document.documentElement;nav.style.setProperty('--p',h.scrollTop/((h.scrollHeight-h.clientHeight)||1))};
+  const tl=document.querySelector('.tl'),items=[...tl.children];
+  const line=()=>{const b=tl.getBoundingClientRect(),y=innerHeight*.65,p=Math.max(0,Math.min(1,(y-b.top)/b.height));tl.style.setProperty('--tp',p);items.forEach(li=>li.classList.toggle('on',li.getBoundingClientRect().top+20<y))};
+  let tick=0;const onscroll=()=>{if(tick)return;tick=requestAnimationFrame(()=>{tick=0;prog();line()})};
+  addEventListener('scroll',onscroll,{passive:true});addEventListener('resize',onscroll);prog();line();
+  /* menu */
+  const burger=document.querySelector('.burger'),links=document.getElementById('links');
+  const menu=o=>{links.classList.toggle('open',o);burger.setAttribute('aria-expanded',o)};
+  burger.addEventListener('click',()=>menu(!links.classList.contains('open')));
+  links.addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
+  addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+  if('IntersectionObserver' in window){const so=new IntersectionObserver(es=>es.forEach(en=>{const a=links.querySelector('a[href="#'+en.target.id+'"]');if(a)en.isIntersecting?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')}),{rootMargin:'-45% 0px -54% 0px'});document.querySelectorAll('section[id]').forEach(x=>so.observe(x))}
+  /* hero: an automation flow drawn as a live network */
+  const cv=document.getElementById('flow'),cx=cv.getContext('2d');let W,H,nodes,edges,runs=[],vis=true,raf=0,last=0,mx=0,my=0;
+  const build=()=>{const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+    const cols=W<700?4:8,rows=W<700?7:5;nodes=[];edges=[];runs=[];
+    for(let c=0;c<cols;c++)for(let q=0;q<rows;q++){const k=Math.sin(c*127.1+q*311.7)*43758.5453,f=k-Math.floor(k);nodes.push({c,q,x:(c+.5+(f-.5)*.5)/cols*W,y:(q+.5+((f*7)%1-.5)*.6)/rows*H,g:0,s:f*6.28,z:.5+f*.5})}
+    nodes.forEach((n,i)=>nodes.forEach((m,j)=>{if(m.c===n.c+1&&Math.abs(m.q-n.q)<=1&&((i*7+j*3)%5)<3)edges.push([i,j])}))};
+  const pos=(n,t)=>[n.x+Math.sin(t/2600+n.s)*7+mx*14*n.z,n.y+Math.cos(t/3100+n.s)*7+my*10*n.z];
+  const path=(a,b,k)=>{const m=(a[0]+b[0])/2,u=1-k;return[u*u*u*a[0]+3*u*u*k*m+3*u*k*k*m+k*k*k*b[0],u*u*u*a[1]+3*u*u*k*a[1]+3*u*k*k*b[1]+k*k*k*b[1]]};
+  const draw=t=>{const dt=Math.min(50,t-last);last=t;cx.clearRect(0,0,W,H);const P=nodes.map(n=>pos(n,t));
+    cx.lineWidth=1;cx.strokeStyle='rgba(120,220,210,.13)';cx.beginPath();edges.forEach(([i,j])=>{const a=P[i],b=P[j],m=(a[0]+b[0])/2;cx.moveTo(a[0],a[1]);cx.bezierCurveTo(m,a[1],m,b[1],b[0],b[1])});cx.stroke();
+    if(!reduce&&runs.length<(W<700?3:6)&&Math.random()<dt/450){const st=edges.filter(e=>nodes[e[0]].c<2);if(st.length)runs.push({e:st[Math.random()*st.length|0],k:0})}
+    runs=runs.filter(o=>{o.k+=dt/1100;const a=P[o.e[0]],b=P[o.e[1]];
+      for(let s=0;s<14;s++){const k=o.k-s*.022;if(k<0||k>1)continue;const p=path(a,b,k);cx.fillStyle='rgba(70,225,208,'+(.75*(1-s/14))+')';cx.beginPath();cx.arc(p[0],p[1],2.3*(1-s/18),0,7);cx.fill()}
+      if(o.k>=1){nodes[o.e[1]].g=1;const nx=edges.filter(e=>e[0]===o.e[1]);if(!nx.length)return false;o.e=nx[Math.random()*nx.length|0];o.k=0}return true});
+    nodes.forEach((n,i)=>{const p=P[i];n.g=Math.max(0,n.g-dt/900);if(n.g){cx.strokeStyle='rgba(70,225,208,'+n.g*.6+')';cx.beginPath();cx.arc(p[0],p[1],5+(1-n.g)*14,0,7);cx.stroke()}
+      cx.fillStyle='rgba(130,225,215,'+(.28+n.g*.7)+')';cx.beginPath();cx.arc(p[0],p[1],2.6+n.g*1.6,0,7);cx.fill()})};
+  const loop=t=>{draw(t);raf=vis&&!reduce&&!document.hidden?requestAnimationFrame(loop):0};
+  const kick=()=>{if(!raf&&!reduce&&vis&&!document.hidden){last=performance.now();raf=requestAnimationFrame(loop)}};
+  build();draw(0);kick();
+  let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw||Math.abs(cv.clientHeight-H)>2){rw=innerWidth;build();draw(performance.now())}});
+  document.addEventListener('visibilitychange',kick);
+  if('IntersectionObserver' in window)new IntersectionObserver(e=>{vis=e[0].isIntersecting;kick()}).observe(cv);
+  document.querySelector('.heroband').addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5}});
+}
+</script>
+</body>
 </html>
